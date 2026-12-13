@@ -26,5 +26,5 @@ Stripping hidden text reduces injection; it does not end it. Visible text can st
 
 Links to fill at submission time:
 - Public repo: https://github.com/sexcore/TacticalFPS/tree/main/equivalence-ledger
-- Deployed contract address: TO FILL
-- Explorer link: TO FILL
+- Deployed contract address: 0x50C9d29c92dD058916c0e05fCBF12E8Db6373C05
+- Deploy transaction: 0xee9f6606f069688406c82dadf1c568404bd6deb90fc1995d925433015af2ea10 (GenLayer Studio, chain 61999, status ACCEPTED, execution FINISHED_WITH_RETURN; schema verified live)
