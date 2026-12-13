@@ -25,6 +25,6 @@ Limits, named plainly:
 Stripping hidden text reduces injection; it does not end it. Visible text can still mislead a model, and a page can serve different content to different fetchers. Model diversity alone does not stop hidden-text injection; stripping plus strict typed comparison is the defense used here. Validators agree on the verdict, not on reasoning wording; stored reasoning is the leader's. The evidence hash covers the leader's stripped fetch. This is a testnet contract for studying judgment design, not a source of truth for real-world disputes.
 
 Links to fill at submission time:
-- Public repo: TO FILL
+- Public repo: https://github.com/sexcore/TacticalFPS/tree/main/equivalence-ledger
 - Deployed contract address: TO FILL
 - Explorer link: TO FILL
