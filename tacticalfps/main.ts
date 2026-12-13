@@ -7,7 +7,10 @@ import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-threejs.ts';
 
 const repoRoot = dirname(fileURLToPath(import.meta.url));
-const outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || join(repoRoot, 'output');
+if (outDir === '/' || outDir === repoRoot || outDir.length < 4) {
+  throw new Error('refusing unsafe output directory: ' + outDir);
+}
 
 rmSync(outDir, { recursive: true, force: true });
 mkdirSync(outDir, { recursive: true });
