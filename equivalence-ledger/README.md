@@ -34,3 +34,8 @@ disputes.
 ## Licence
 
 MIT
+
+## Deployed
+
+GenLayer Studio (chain 61999): `0x50C9d29c92dD058916c0e05fCBF12E8Db6373C05`
+Deploy tx: `0xee9f6606f069688406c82dadf1c568404bd6deb90fc1995d925433015af2ea10`
