@@ -4,7 +4,7 @@ Category: Intelligent Contracts
 Title: SkillGate, pre-install judge for agent skill files
 against a committed rubric
 
-Repo: https://github.com/sexcore/TacticalFPS/tree/main/skillgate
+Repo: https://github.com/sexcore/vein-builds/tree/main/skillgate
 Contract address: TO FILL after Studio deploy
 
 ## Description
