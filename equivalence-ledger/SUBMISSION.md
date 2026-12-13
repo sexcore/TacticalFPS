@@ -5,7 +5,7 @@ Equivalence Ledger: a claim court that names its equivalence rule before judging
 
 Category: Intelligent Contracts
 
-Repo: https://github.com/sexcore/TacticalFPS/tree/main/equivalence-ledger
+Repo: https://github.com/sexcore/vein-builds/tree/main/equivalence-ledger
 
 Contract address: 0x50C9d29c92dD058916c0e05fCBF12E8Db6373C05
 Deploy transaction: 0xee9f6606f069688406c82dadf1c568404bd6deb90fc1995d925433015af2ea10 (GenLayer Studio, chain 61999, status ACCEPTED, execution FINISHED_WITH_RETURN; schema verified live)
