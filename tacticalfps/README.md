@@ -1,4 +1,4 @@
-# FOUNDRY — Tactical FPS
+# FOUNDRY: Tactical FPS
 
 An original round-based tactical FPS in the Counter-Strike style: 5v5, you
 plus four Guard bots defending bomb sites A and B against five Strike bots.
@@ -12,7 +12,7 @@ node serve.ts
 ```
 
 Then open http://127.0.0.1:8080/ in desktop Chrome and click **CLICK TO PLAY**.
-Any static file server works too — `game/` has no build step and the page
+Any static file server works too, `game/` has no build step and the page
 makes zero network requests once loaded. Requires Node 22+ for `serve.ts`
 and `main.ts` (type stripping); the game itself needs only a browser.
 
@@ -50,11 +50,11 @@ Guard-only, buyable in the buy menu).
 
 - **Minimap** (top-left): map outline, site A/B labels, teammate dots,
   player arrow, and enemy dots only while an enemy was recently seen or
-  heard — no wallhack. A location label names the area you are standing in.
+  heard, no wallhack. A location label names the area you are standing in.
 - **Radio callouts**: named Guard bots call contact, rotations, plants, and
   defuses on real perception events.
-- **Three charges**: Frag ($300), Flash ($200 — blinds facing agents briefly),
-  Smoke ($250 — blocks sight for players and bots for 12s). Select with 4/5/6,
+- **Three charges**: Frag ($300), Flash ($200, blinds facing agents briefly),
+  Smoke ($250, blocks sight for players and bots for 12s). Select with 4/5/6,
   throw with G/3.
 - **Defuse kit**: halves defuse time; a HUD indicator shows when you hold one.
 - **Match-end scoreboard**: per-player K/A/D, headshot %, damage, and cash,
@@ -64,15 +64,15 @@ Guard-only, buyable in the buy menu).
 
 ## Layout
 
-- `game/index.html` — page, HUD, import map (`three` → vendored build)
-- `game/src/` — one single-job module per system:
+- `game/index.html`, page, HUD, import map (`three` → vendored build)
+- `game/src/`, one single-job module per system:
   `config`, `math`, `state`, `collide`, `map`, `weapons`, `bots`, `rounds`,
   `audio`, `fx`, `hud`, `input`, `player`, `main`
-- `game/vendor/three/` — three.js 0.187.0, vendored byte-for-byte from npm
-- `screenshots/` — real in-browser renders
-- `main.ts` — dossier builder entrypoint (copies `game/` + `screenshots/`,
+- `game/vendor/three/`, three.js 0.187.0, vendored byte-for-byte from npm
+- `screenshots/`, real in-browser renders
+- `main.ts`, dossier builder entrypoint (copies `game/` + `screenshots/`,
   writes `dossier.json` via `vendor/makefun-threejs.ts`)
-- `serve.ts` — local static server for play
+- `serve.ts`, local static server for play
 
 ## Tuning changes (v2 vs v1)
 
