@@ -5,7 +5,7 @@ Greybox Sentinel: hidden-text and cloaking auditor for evidence pages
 
 Category: Intelligent Contracts
 
-Repo: https://github.com/sexcore/TacticalFPS/tree/main/greybox-sentinel
+Repo: https://github.com/sexcore/vein-builds/tree/main/greybox-sentinel
 
 Contract address: TO FILL (exact insertion point: replace this whole line's TO FILL with the deployed Studio contract address, and add the deploy transaction hash on the next line, before pasting. Do not submit while this line still says TO FILL.)
 
