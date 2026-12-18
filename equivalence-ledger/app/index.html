@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equivalence Ledger on GenLayer</title>
+<style>
+body{background:#0b0b0e;color:#e8e6e1;font-family:Georgia,serif;margin:0;padding:32px 18px}
+main{max-width:820px;margin:0 auto} h1{font-size:44px;margin:0 0 6px}
+.tag{color:#a49f94;font-style:italic} .card{border:1px solid #2c2c33;border-radius:14px;
+padding:20px;margin:18px 0;background:#121218} label{display:block;margin:12px 0 4px;color:#a49f94}
+input,select{width:100%;box-sizing:border-box;background:#0b0b0e;color:#e8e6e1;
+border:1px solid #3a3a44;border-radius:8px;padding:10px}
+button{background:#e8e6e1;color:#0b0b0e;border:0;border-radius:999px;
+padding:10px 20px;margin:10px 8px 0 0;cursor:pointer;font-family:inherit}
+button:disabled{opacity:.4} pre{white-space:pre-wrap;word-break:break-word;
+background:#0b0b0e;border:1px solid #2c2c33;border-radius:10px;padding:14px;font-size:13px}
+a{color:#c9b458} .mono{font-family:monospace;font-size:13px;word-break:break-all}
+</style></head><body><main>
+<h1>Equivalence Ledger</h1><p class="tag">A claim court that names its equivalence rule before judging</p>
+<p>Name the rule before judging: exact, comparative, or undecidable allowed. Comparative is refused for numeric claims. Validators strip hidden page text before any model reads it, then judge under the pre-named rule. Verdict, reasoning, rule and evidence hash stay on-chain.</p>
+<p class="mono">Contract (GenLayer Studio, chain 61999): 0x50C9d29c92dD058916c0e05fCBF12E8Db6373C05<br>
+<a href="https://explorer-studio.genlayer.com/address/0x50C9d29c92dD058916c0e05fCBF12E8Db6373C05">Explorer</a> |
+<a href="https://studio.genlayer.com/?import-contract=0x50C9d29c92dD058916c0e05fCBF12E8Db6373C05">Studio</a> |
+<a href="https://github.com/sexcore/vein-builds/tree/main/equivalence-ledger">Source</a></p>
+<div class="card"><h2>Live on-chain state</h2><pre id="state">reading...</pre>
+<button id="refresh">Refresh reads</button></div>
+<div class="card"><h2>Wallet</h2><p class="mono" id="acct">not connected, reads need no wallet</p>
+<button id="connect">Connect wallet, Studio chain 61999</button>
+<p>Writes send one transaction to the Studio consensus contract carrying your
+method call to the contract above, with the live fee deposit read from the
+chain. Preview first, read it, then send. Testnet GEN only.</p></div>
+<div class="card"><h2>New claim</h2><label>Claim statement</label><input id="statement" value="The page states the number 42"><label>Evidence URL (https)</label><input id="evidence_url" value="https://raw.githubusercontent.com/sexcore/vein-builds/main/twin-canary/fixtures/canary_control.html">
+<label>Equivalence rule</label><select id="rule"><option>exact</option><option>undecidable</option><option>comparative</option></select>
+<button id="submit">Preview submit</button></div>
+<div class="card"><h2>Resolve, appeal, read</h2>
+<label>claim id</label><input id="itemid" type="number" value="0">
+<button id="load">Read claim</button>
+<button id="resolve">Preview resolve</button>
+<button id="appeal">Preview appeal</button></div>
+<div class="card"><h2>Transaction preview</h2><pre id="preview">nothing previewed yet</pre>
+<button id="send" disabled>Send previewed transaction</button></div>
+<div class="card"><h2>Result</h2><pre id="out"></pre></div>
+<p class="tag">Honest limits: testnet judgment design study. Stripping and twin
+controls reduce hidden-text steering, they do not end it. One result proves
+nothing, the rate over many runs is the signal.</p>
+</main><script src="app.js"></script></body></html>
