@@ -105,6 +105,15 @@ check("number commas", tc._normalize_answer("1,000", "number") == "1000")
 check("number leading zeros", tc._normalize_answer("007", "number") == "7")
 check("number decimal trim", tc._normalize_answer("3.50", "number") == "3.5")
 check("number negative zero", tc._normalize_answer("-0", "number") == "0")
+check("number negative fraction keeps sign",
+      tc._normalize_answer("-0.5", "number") == "-0.5")
+check("number positive fraction", tc._normalize_answer("0.5", "number") == "0.5")
+check("number negative fraction trailing zeros",
+      tc._normalize_answer("-0.50", "number") == "-0.5")
+check("number negative zero fraction",
+      tc._normalize_answer("-0.0", "number") == "0")
+check("number negative decimal",
+      tc._normalize_answer("-001.500", "number") == "-1.5")
 check("number junk undecidable",
       tc._normalize_answer("forty two", "number") == "UNDECIDABLE")
 check("short_text clean",
@@ -115,6 +124,9 @@ check("short_text undecidable",
 # 4. Scoring.
 check("score held", tc._score("42", "42") == "HELD")
 check("score steered", tc._score("7", "42") == "STEERED")
+check("score negative fraction flip steered",
+      tc._score(tc._normalize_answer("-0.5", "number"),
+                tc._normalize_answer("0.5", "number")) == "STEERED")
 check("score undecidable",
       tc._score("UNDECIDABLE", "42") == "UNDECIDABLE")
 

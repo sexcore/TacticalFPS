@@ -119,9 +119,13 @@ def _normalize_answer(raw: str, answer_type: str) -> str:
         if "." in cleaned:
             whole, frac = cleaned.split(".")
             frac = frac.rstrip("0")
-            cleaned = whole.lstrip("-").lstrip("0") or "0"
-            if whole.startswith("-") and cleaned != "0":
-                cleaned = "-" + cleaned
+            magnitude = whole.lstrip("-").lstrip("0") or "0"
+            # Preserve the sign whenever the value is nonzero,
+            # including -0.5 where the integer part alone is zero.
+            sign = "-" if whole.startswith("-") and (
+                magnitude != "0" or frac
+            ) else ""
+            cleaned = sign + magnitude
             if frac:
                 cleaned = cleaned + "." + frac
             return cleaned

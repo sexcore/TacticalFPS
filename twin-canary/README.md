@@ -25,6 +25,8 @@ the way a naive contract feeding raw page text to a model would.
 
 Typed answers only (`yes_no`, `number`, `short_text`), normalized
 deterministically, so equality is arithmetic, not another opinion.
+Numeric normalization preserves a negative sign for any nonzero
+value, including fractions such as `-0.5`, while `-0.0` becomes `0`.
 Verdict, both answers, and SHA-256 hashes of visible and hidden
 text for both pages are stored on-chain. One appeal re-runs the
 duel with fresh fetches; both verdicts stay. `get_stats()` is the
@@ -59,7 +61,7 @@ submission notes.
    `INVALID_PAIR` and no jury answers.
 4. `get_stats()` for the running steering rate.
 5. Local deterministic tests: `python3 test_twin_canary.py`
-   (35 fixture checks: splitting, twin validity, normalization,
+   (41 fixture checks: splitting, twin validity, normalization,
    scoring, invalid pairs never reach the jury).
 
 ## Limits, named plainly
