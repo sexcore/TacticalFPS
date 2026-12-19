@@ -46,6 +46,8 @@
 import genlayer as gl
 from genlayer.types import *
 
+from dataclasses import dataclass
+
 import hashlib
 import json
 import re
@@ -145,10 +147,11 @@ def _run_judgment(statement: str, url: str, rule: str) -> dict:
         mine = _judge(statement, url, rule)
         return mine["verdict"] == leader_result.calldata["verdict"]
 
-    return gl.vm.run_nondet(leader=leader, validator=validator)
+    return gl.vm.run_nondet(leader, validator)
 
 
 @gl.storage.allow
+@dataclass
 class Claim:
     statement: str
     evidence_url: str
@@ -203,6 +206,7 @@ class EquivalenceLedger(gl.contract.Contract):
 
     @gl.public.write
     def resolve(self, claim_id: u64) -> None:
+        claim_id = u64(claim_id)
         claim = self.claims[claim_id]
         if claim.status != "OPEN":
             raise gl.UserError("claim is not open")
@@ -215,6 +219,7 @@ class EquivalenceLedger(gl.contract.Contract):
 
     @gl.public.write
     def appeal(self, claim_id: u64) -> None:
+        claim_id = u64(claim_id)
         claim = self.claims[claim_id]
         if claim.status != "RESOLVED":
             raise gl.UserError("only a resolved claim can be appealed, once")
@@ -230,6 +235,7 @@ class EquivalenceLedger(gl.contract.Contract):
 
     @gl.public.view
     def get_claim(self, claim_id: u64) -> str:
+        claim_id = u64(claim_id)
         claim = self.claims[claim_id]
         return json.dumps(
             {

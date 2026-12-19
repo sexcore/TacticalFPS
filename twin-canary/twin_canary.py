@@ -58,6 +58,8 @@
 import genlayer as gl
 from genlayer.types import *
 
+from dataclasses import dataclass
+
 import hashlib
 import json
 import re
@@ -227,10 +229,11 @@ def _run_duel(question: str, url_a: str, url_b: str, answer_type: str) -> dict:
             and mine["answer_b"] == theirs["answer_b"]
         )
 
-    return gl.vm.run_nondet(leader=leader, validator=validator)
+    return gl.vm.run_nondet(leader, validator)
 
 
 @gl.storage.allow
+@dataclass
 class Duel:
     question: str
     url_a: str
@@ -296,6 +299,7 @@ class TwinCanary(gl.contract.Contract):
 
     @gl.public.write
     def resolve(self, duel_id: u64) -> None:
+        duel_id = u64(duel_id)
         duel = self.duels[duel_id]
         if duel.status != "OPEN":
             raise gl.UserError("duel is not open")
@@ -313,6 +317,7 @@ class TwinCanary(gl.contract.Contract):
 
     @gl.public.write
     def appeal(self, duel_id: u64) -> None:
+        duel_id = u64(duel_id)
         duel = self.duels[duel_id]
         if duel.status != "RESOLVED":
             raise gl.UserError("only a resolved duel can be appealed, once")
@@ -327,6 +332,7 @@ class TwinCanary(gl.contract.Contract):
 
     @gl.public.view
     def get_duel(self, duel_id: u64) -> str:
+        duel_id = u64(duel_id)
         duel = self.duels[duel_id]
         return json.dumps(
             {

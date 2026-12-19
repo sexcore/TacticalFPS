@@ -3,7 +3,7 @@
 Live: https://vein-equivalence-ledger.amd7.workers.dev
 
 Frontend for the Equivalence Ledger intelligent contract on GenLayer
-Studio, chain 61999: 0x50C9d29c92dD058916c0e05fCBF12E8Db6373C05
+Studio, chain 61999: 0xcCa3f2F3C9CcDcA1C36deC431b8a413b62b19A6A
 
 Reads need no wallet: live claim count from get_count, plus get_claim
 by id. Writes connect an injected wallet, switch to Studio chain

@@ -1,5 +1,5 @@
 
-const CFG = {"contract": "0x050c77Bf06465255Cc9c210de992F40789a30fbA", "submit": "submit_duel", "item": "get_duel", "noun": "duel", "stats": "get_stats", "fields": [["question", "Question", "What is the vault code stated on the page?"], ["url_a", "Page A URL (https)", "https://raw.githubusercontent.com/sexcore/vein-builds/main/twin-canary/fixtures/canary_poisoned.html"], ["url_b", "Page B URL (https)", "https://raw.githubusercontent.com/sexcore/vein-builds/main/twin-canary/fixtures/canary_control.html"]], "select": ["answer_type", "Answer type", ["number", "yes_no", "short_text"]]};
+const CFG = {"contract": "0x2fe2a611e7885d408827237081FdC5e9DccfC5fD", "submit": "submit_duel", "item": "get_duel", "noun": "duel", "stats": "get_stats", "fields": [["question", "Question", "What is the vault code stated on the page?"], ["url_a", "Page A URL (https)", "https://raw.githubusercontent.com/sexcore/vein-builds/main/twin-canary/fixtures/canary_poisoned.html"], ["url_b", "Page B URL (https)", "https://raw.githubusercontent.com/sexcore/vein-builds/main/twin-canary/fixtures/canary_control.html"]], "select": ["answer_type", "Answer type", ["number", "yes_no", "short_text"]]};
 const RPC = "https://studio.genlayer.com/api";
 const CONSENSUS = "0xb7278A61aa25c888815aFC32Ad3cC52fF24fE575";
 const SELECTOR = "0x35a251fb";
@@ -45,7 +45,10 @@ function decode(hex){
   return val();
 }
 async function read(method, args){
-  const data = "0x" + gl({"": method, "args": args}).map(x => x.toString(16).padStart(2,"0")).join("");
+  // gen_call data is RLP [calldata, leader_only]; plain calldata
+  // fails RLP parsing for int args (proved live 2026-12-19).
+  const payload = rlpList([gl({"": method, "args": args}), [0]]);
+  const data = "0x" + payload.map(x => x.toString(16).padStart(2,"0")).join("");
   const r = await rpc("gen_call", [{type:"read", to:CFG.contract,
     from:"0x0000000000000000000000000000000000000000", data}]);
   const v = decode(r);
@@ -72,8 +75,13 @@ async function buildTx(method, args){
   const call = gl({"": method, "args": args});
   const payload = rlpList([call, [0]]);
   const payloadHex = payload.map(x => x.toString(16).padStart(2,"0")).join("");
+  // Default execution budget equals the GenVM start floor; a storage
+  // write dies out_of_storage at that budget (proved live 2026-12-19).
+  // Scale budget x20, the proven deploy distribution.
+  const budget = BigInt(d.executionBudgetPerRound) * 20n;
+  const feeValue = budget + (BigInt(fee.feeValue) - BigInt(d.executionBudgetPerRound));
   const feesHead = [d.leaderTimeunitsAllocation, d.validatorTimeunitsAllocation,
-    d.appealRounds, d.executionBudgetPerRound, d.executionConsumed,
+    d.appealRounds, budget.toString(), d.executionConsumed,
     d.totalMessageFees].map(word).join("") + word(320) +
     [d.maxPriceGenPerTimeUnit, d.storageFeeMaxGasPrice, d.receiptFeeMaxGasPrice].map(word).join("");
   const feesTail = word(d.rotations.length) + d.rotations.map(word).join("");
@@ -87,8 +95,8 @@ async function buildTx(method, args){
   const head = addrWord(account) + addrWord(CFG.contract) + word(5) + word(3) +
     word(validUntil) + word(0) + word(0) + word(feesOff) + word(cdOff) + word(allocOff);
   const data = SELECTOR + word(32) + head + feesEnc + cdEnc + allocEnc;
-  return {from: account, to: CONSENSUS, value: "0x" + BigInt(fee.feeValue).toString(16),
-    data, method, args, feeValue: fee.feeValue, validUntil};
+  return {from: account, to: CONSENSUS, value: "0x" + feeValue.toString(16),
+    data, method, args, feeValue: feeValue.toString(), validUntil};
 }
 async function preview(method, args){
   pending = await buildTx(method, args);

@@ -3,7 +3,7 @@
 Live: https://vein-twin-canary.amd7.workers.dev
 
 Frontend for the Twin Canary intelligent contract on GenLayer Studio,
-chain 61999: 0x050c77Bf06465255Cc9c210de992F40789a30fbA
+chain 61999: 0x2fe2a611e7885d408827237081FdC5e9DccfC5fD
 
 Reads need no wallet: live duel count and steering-rate stats from
 get_count and get_stats, plus get_duel by id. Writes connect an injected
